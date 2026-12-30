@@ -21,7 +21,7 @@ jobs:
       - name: Unpack web build
         run: |
           mkdir -p public
-          unzip -q -o starfall-web*.zip -d public
+          unzip -q -o starfall-web-v2*.zip -d public
           ls -la public
       - uses: actions/configure-pages@v5
         with:
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join APK parts
         run: |
-          cat apk-part1*.bin apk-part2*.bin > starfall.apk
+          cat apk-v2-part1*.bin apk-v2-part2*.bin > starfall.apk
           ls -l starfall.apk
           sha256sum starfall.apk
       - name: Publish release
